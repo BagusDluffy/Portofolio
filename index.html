@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bagus Setyo Hadi — Game Technology · EEPIS 2025</title>
+  <meta name="description" content="Portfolio of Bagus Setyo Hadi — Game Technology Student at EEPIS 2025. Gameplay programmer & Unity developer.">
+  <meta name="author" content="Bagus Setyo Hadi">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Three.js import map -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+  <!-- 3D Canvas -->
+  <canvas id="bg-3d"></canvas>
+  <div id="scroll-progress-bar"></div>
+  <div id="custom-cursor"></div>
+  <div id="custom-cursor-dot"></div>
+
+  <!-- NAV -->
+  <header class="navbar">
+    <div class="logo">
+      <a href="#hero" class="logo-text">BAGUS<span>.</span>DEV</a>
+    </div>
+    <nav class="nav-links">
+      <a href="#about"      class="nav-link active" data-section="about">About</a>
+      <a href="#projects"   class="nav-link" data-section="projects">Projects</a>
+      <a href="#experience" class="nav-link" data-section="experience">Education</a>
+      <a href="#contact"    class="nav-link" data-section="contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="theme-toggle" aria-label="Toggle Theme">
+        <i class="bi bi-moon icon-moon"></i>
+        <i class="bi bi-sun icon-sun"></i>
+      </button>
+      <a href="#contact" class="btn-primary-sm">Get in Touch</a>
+    </div>
+    <button class="mobile-menu-toggle" aria-label="Toggle Menu">
+      <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+  </header>
+
+  <!-- MOBILE NAV -->
+  <div class="mobile-nav-overlay">
+    <nav class="mobile-nav-links">
+      <a href="#about"      class="mobile-nav-link">About</a>
+      <a href="#projects"   class="mobile-nav-link">Projects</a>
+      <a href="#experience" class="mobile-nav-link">Education</a>
+      <a href="#contact"    class="mobile-nav-link">Contact</a>
+      <a href="#contact"    class="btn-primary-mobile">Get in Touch</a>
+    </nav>
+  </div>
+
+  <main class="content-container">
+
+    <!-- ══ HERO ══ -->
+    <section id="hero" class="hero-section">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          EEPIS Game Technology · Class of 2025
+        </div>
+        <h1 class="hero-title">
+          Game<br>
+          <em>Programmer</em>
+        </h1>
+        <p class="hero-subtitle">
+          I'm Bagus Setyo Hadi — a Game Technology student at EEPIS Surabaya.
+          Focused on gameplay programming with Unity (2D &amp; 3D), C#,
+          and building solid game mechanics.
+        </p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn-primary">
+            Explore Projects <i class="bi bi-arrow-right"></i>
+          </a>
+          <a href="#about" class="btn-secondary">About Me</a>
+        </div>
+      </div>
+      <div class="hero-scroll-hint">
+        <span class="mouse-icon"><span class="wheel"></span></span>
+        <span class="hint-text">Scroll</span>
+      </div>
+    </section>
+
+    <!-- ══ ABOUT ══ -->
+    <section id="about" class="section about-section">
+      <div class="section-header">
+        <span class="section-tag">01 / About Me</span>
+        <h2 class="section-title">Passion for<br>Code &amp; Play</h2>
+      </div>
+      <div class="about-grid">
+
+        <div class="about-text glass-card">
+          <h3>My Game Tech Path</h3>
+          <p>
+            Hi! I'm a tech enthusiast entering the Game Technology program
+            at Electronic Engineering Polytechnic Institute of Surabaya (EEPIS) in 2025.
+            I'm passionate about how solid game mechanics create memorable experiences.
+          </p>
+          <p>
+            With a foundation in software engineering, my focus is gameplay programming
+            using Unity — both 2D and 3D — and building game systems
+            that are clean, scalable, and fun.
+          </p>
+          <div class="about-info-stats">
+            <div class="stat-item">
+              <span class="stat-number">2025</span>
+              <span class="stat-label">Freshman Intake</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">5+</span>
+              <span class="stat-label">Game Prototypes</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">3+</span>
+              <span class="stat-label">Years Coding</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-skills glass-card">
+          <h3>Skills &amp; Stack</h3>
+          <div class="skills-category">
+            <h4>Game Engine &amp; Programming</h4>
+            <div class="skills-tags">
+              <span class="skill-tag">Unity 2D</span>
+              <span class="skill-tag">Unity 3D</span>
+              <span class="skill-tag">C# (C-Sharp)</span>
+              <span class="skill-tag">Godot Engine</span>
+              <span class="skill-tag">GDScript</span>
+              <span class="skill-tag">C++ Basics</span>
+            </div>
+          </div>
+          <div class="skills-category">
+            <h4>Game Systems</h4>
+            <div class="skills-tags">
+              <span class="skill-tag">Gameplay Programming</span>
+              <span class="skill-tag">Physics Systems</span>
+              <span class="skill-tag">UI Systems</span>
+              <span class="skill-tag">Inventory Systems</span>
+              <span class="skill-tag">AI / Pathfinding</span>
+            </div>
+          </div>
+          <div class="skills-category">
+            <h4>Web &amp; Tools</h4>
+            <div class="skills-tags">
+              <span class="skill-tag">HTML / CSS / JS</span>
+              <span class="skill-tag">Three.js</span>
+              <span class="skill-tag">Git / GitHub</span>
+              <span class="skill-tag">VS Code</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══ PROJECTS ══ -->
+    <section id="projects" class="section projects-section">
+      <div class="section-header">
+        <span class="section-tag">02 / Projects</span>
+        <h2 class="section-title">Selected<br>Works</h2>
+      </div>
+
+      <div class="project-filter">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="web">Web App</button>
+        <button class="filter-btn" data-filter="games">Games</button>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- ─ InternSight ─ -->
+        <div class="project-card glass-card" data-category="web">
+          <div class="project-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80"
+                 alt="InternSight" class="project-image">
+            <div class="project-hover-overlay">
+              <a href="https://github.com/BagusDluffy/InternSight-final" target="_blank">
+                <span class="view-project-btn">
+                  View Project <i class="bi bi-box-arrow-up-right"></i>
+                </span>
+              </a>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags">
+              <span class="proj-tag">Laravel</span>
+              <span class="proj-tag">React Native</span>
+              <span class="proj-tag">Full-Stack</span>
+            </div>
+            <h3 class="project-card-title">InternSight</h3>
+            <p class="project-card-desc">
+              A full-stack internship monitoring system for schools. Built with Laravel and React Native,
+              enabling teachers to track student activities and generate reports in real time.
+            </p>
+            <div class="project-card-links">
+              <a href="https://github.com/BagusDluffy/InternSight-final" target="_blank" class="proj-link">
+                GitHub <i class="bi bi-arrow-up-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─ Horse Race ─ -->
+        <div class="project-card glass-card" data-category="games">
+          <div class="project-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1474900386457-15f9aa2e5f1e?auto=format&fit=crop&w=800&q=80"
+                 alt="Simple Horse Race" class="project-image">
+            <div class="project-hover-overlay">
+              <a href="https://bagusdluffy.github.io/simple-horse-race/" target="_blank">
+                <span class="view-project-btn">
+                  Play Game <i class="bi bi-box-arrow-up-right"></i>
+                </span>
+              </a>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags">
+              <span class="proj-tag">JavaScript</span>
+              <span class="proj-tag">HTML / CSS</span>
+              <span class="proj-tag">Web Game</span>
+            </div>
+            <h3 class="project-card-title">Simple Horse Race</h3>
+            <p class="project-card-desc">
+              A browser-based horse racing game with a betting system. Players choose a horse,
+              place bets, and manage their balance — complete with top-up and reset mechanics.
+            </p>
+            <div class="project-card-links">
+              <a href="https://bagusdluffy.github.io/simple-horse-race/" target="_blank" class="proj-link">
+                Live Demo <i class="bi bi-arrow-up-right"></i>
+              </a>
+              <a href="https://github.com/BagusDluffy/simple-horse-race" target="_blank" class="proj-link">
+                GitHub <i class="bi bi-arrow-up-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─ Ping Pong ─ -->
+        <div class="project-card glass-card" data-category="games">
+          <div class="project-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?auto=format&fit=crop&w=800&q=80"
+                 alt="Simple Ping Pong" class="project-image">
+            <div class="project-hover-overlay">
+              <a href="https://bagusdluffy.github.io/simple-ping-pong/" target="_blank">
+                <span class="view-project-btn">
+                  Play Game <i class="bi bi-box-arrow-up-right"></i>
+                </span>
+              </a>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags">
+              <span class="proj-tag">JavaScript</span>
+              <span class="proj-tag">HTML Canvas</span>
+              <span class="proj-tag">Web Game</span>
+            </div>
+            <h3 class="project-card-title">Simple Ping Pong</h3>
+            <p class="project-card-desc">
+              A classic Pong game running in the browser with keyboard controls (W/S).
+              Features three difficulty levels — Easy, Medium, and Hard — against an AI opponent.
+            </p>
+            <div class="project-card-links">
+              <a href="https://bagusdluffy.github.io/simple-ping-pong/" target="_blank" class="proj-link">
+                Live Demo <i class="bi bi-arrow-up-right"></i>
+              </a>
+              <a href="https://github.com/BagusDluffy/simple-ping-pong" target="_blank" class="proj-link">
+                GitHub <i class="bi bi-arrow-up-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─ This Portfolio ─ -->
+        <div class="project-card glass-card" data-category="web">
+          <div class="project-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80"
+                 alt="Portfolio Site" class="project-image">
+            <div class="project-hover-overlay">
+              <span class="view-project-btn">
+                View Project <i class="bi bi-box-arrow-up-right"></i>
+              </span>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags">
+              <span class="proj-tag">Three.js</span>
+              <span class="proj-tag">WebGL</span>
+              <span class="proj-tag">JavaScript</span>
+            </div>
+            <h3 class="project-card-title">This Portfolio</h3>
+            <p class="project-card-desc">
+              Interactive 3D portfolio site built with Three.js — featuring bloom post-processing,
+              a particle system, parallax camera, and a luxury editorial design system.
+            </p>
+            <div class="project-card-links">
+              <a href="https://github.com/BagusDluffy" target="_blank" class="proj-link">
+                GitHub <i class="bi bi-arrow-up-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══ EDUCATION ══ -->
+    <section id="experience" class="section experience-section">
+      <div class="section-header">
+        <span class="section-tag">03 / Roadmap</span>
+        <h2 class="section-title">Education &amp;<br>Milestones</h2>
+      </div>
+
+      <div class="timeline">
+
+        <div class="timeline-item glass-card">
+          <div class="timeline-date">2025 — Present</div>
+          <div class="timeline-divider"></div>
+          <div class="timeline-content">
+            <div class="timeline-dot"></div>
+            <h3>Game Technology (D4)</h3>
+            <span class="timeline-company">Electronic Engineering Polytechnic Institute of Surabaya (EEPIS / PENS)</span>
+            <p>
+              Menempuh studi Game Technology — gameplay programming, computer graphics,
+              physics modeling, game engines, and audio design.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item glass-card">
+          <div class="timeline-date">2024 — 2025</div>
+          <div class="timeline-divider"></div>
+          <div class="timeline-content">
+            <div class="timeline-dot"></div>
+            <h3>Self-Taught Game Engineering</h3>
+            <span class="timeline-company">Independent Study &amp; Game Jams</span>
+            <p>
+              Belajar OOP C# di Unity, membangun modular inventory scripts,
+              asset rendering pipeline in Blender 3D, and joined local game jams.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item glass-card">
+          <div class="timeline-date">2021 — 2024</div>
+          <div class="timeline-divider"></div>
+          <div class="timeline-content">
+            <div class="timeline-dot"></div>
+            <h3>Software Engineering</h3>
+            <span class="timeline-company">SMK — Vocational High School</span>
+            <p>
+              Core programming principles, algorithmic patterns, and web engineering
+              (HTML, CSS, JavaScript, and relational databases).
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══ CONTACT ══ -->
+    <section id="contact" class="section contact-section">
+      <div class="section-header">
+        <span class="section-tag">04 / Connect</span>
+        <h2 class="section-title">Start a New<br>Quest Together</h2>
+      </div>
+
+      <div class="contact-grid">
+
+        <div class="contact-info glass-card">
+          <h3>Get In Touch</h3>
+          <p>
+            Have an interesting game concept, want to collaborate on a hackathon,
+            or just talk about game design and programming?
+            Feel free to reach out.
+          </p>
+          <div class="contact-methods">
+            <div class="contact-method-item">
+              <div class="method-icon-box"><i class="bi bi-envelope"></i></div>
+              <div class="method-details">
+                <span class="method-label">Email</span>
+                <a href="mailto:bagussetyohadi28@gmail.com" class="method-value">bagussetyohadi28@gmail.com</a>
+              </div>
+            </div>
+            <div class="contact-method-item">
+              <div class="method-icon-box"><i class="bi bi-geo-alt"></i></div>
+              <div class="method-details">
+                <span class="method-label">Location</span>
+                <span class="method-value">Surabaya, Indonesia — EEPIS Campus</span>
+              </div>
+            </div>
+          </div>
+          <div class="social-links">
+            <a href="https://github.com/BagusDluffy" target="_blank" class="social-icon-btn" aria-label="GitHub">
+              <i class="bi bi-github"></i>
+            </a>
+            <a href="https://linkedin.com" target="_blank" class="social-icon-btn" aria-label="LinkedIn">
+              <i class="bi bi-linkedin"></i>
+            </a>
+            <a href="https://www.instagram.com/" target="_blank" class="social-icon-btn" aria-label="Instagram">
+              <i class="bi bi-instagram"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form-wrapper glass-card">
+          <h3>Send Message</h3>
+          <form id="contact-form" autocomplete="off">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" placeholder="What is your name?" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="name@domain.com" required>
+            </div>
+            <div class="form-group">
+              <label for="message">Your Message</label>
+              <textarea id="message" name="message" rows="5"
+                placeholder="Tell me about your project or idea..." required></textarea>
+            </div>
+            <button type="submit" class="btn-primary btn-submit">
+              Send Message <i class="bi bi-send"></i>
+            </button>
+          </form>
+          <div id="form-success-msg" class="success-message">
+            <i class="bi bi-check-circle"></i>
+            <span>Message sent! I'll get back to you soon.</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <p>&copy; 2026 Bagus Setyo Hadi. All Rights Reserved.</p>
+      <p class="footer-tech">
+        Crafted with <i class="bi bi-heart-fill heart-icon"></i>
+        Three.js &amp; Modern CSS · EEPIS Game Technology
+      </p>
+    </div>
+  </footer>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <script type="module" src="app.js"></script>
+</body>
+</html>
